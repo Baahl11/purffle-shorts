@@ -1,0 +1,67 @@
+{
+ "topic": "Dios es fiel",
+ "title": "3 cosas que significa que Dios es fiel",
+ "hook_text": "¿QUÉ SIGNIFICA 'DIOS ES FIEL'?",
+ "style": "explainer",
+ "category": "people",
+ "description": "Lamentaciones 3:22-23 (RVR1960). Escribe AMÉN si hoy necesitabas recordarlo.",
+ "hashtags": [
+  "#fe",
+  "#Dios",
+  "#esperanza",
+  "#cristianos"
+ ],
+ "tags": [
+  "Dios es fiel",
+  "fidelidad de Dios",
+  "versículo del día",
+  "Lamentaciones 3"
+ ],
+ "scenes": [
+  {
+   "narration": "Dices que Dios es fiel. Pero, ¿sabes lo que eso significa de verdad?",
+   "search_query": "feescenaa",
+   "image_prompt": "sunrise over mountains with soft golden light, peaceful",
+   "emphasis": [
+    "fiel"
+   ],
+   "emoji": "🙏"
+  },
+  {
+   "narration": "Uno: no cambia. Lo que prometió ayer, lo sostiene hoy, aunque tú hayas cambiado.",
+   "search_query": "feescenab",
+   "image_prompt": "an old stone path through a green valley at dawn",
+   "emphasis": [
+    "no cambia"
+   ],
+   "emoji": "🪨"
+  },
+  {
+   "narration": "Dos: no depende de ti. Tu fe puede temblar, pero su fidelidad no se cae contigo.",
+   "search_query": "feescenac",
+   "image_prompt": "hands open in prayer with soft window light",
+   "emphasis": [
+    "no depende"
+   ],
+   "emoji": "🤲"
+  },
+  {
+   "narration": "Tres: empieza de nuevo cada mañana. Por eso dice la Escritura: nuevas son cada mañana; grande es tu fidelidad. Lamentaciones tres, veintitrés.",
+   "search_query": "feescenad",
+   "image_prompt": "a new sunrise over a calm lake, rays of light, hopeful",
+   "emphasis": [
+    "cada mañana"
+   ],
+   "emoji": "🌅"
+  },
+  {
+   "narration": "Si hoy lo necesitabas, escribe amén y compártelo con alguien que lo necesite.",
+   "search_query": "feescenae",
+   "image_prompt": "a family hugging at sunrise, silhouettes, warm light",
+   "emphasis": [
+    "amén"
+   ],
+   "emoji": "❤️"
+  }
+ ]
+}

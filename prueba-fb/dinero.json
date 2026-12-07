@@ -1,0 +1,67 @@
+{
+ "topic": "impuesto a remesas 2026",
+ "title": "Si mandas dinero a tu país, ojo con este 1%",
+ "hook_text": "¿MANDAS DINERO A TU PAÍS?",
+ "style": "explainer",
+ "category": "education",
+ "description": "Desde el 1 de enero de 2026 hay un impuesto de 1% a las remesas pagadas en efectivo. Si se paga con cuenta de banco o tarjeta de débito, no aplica. Fuente: IRS / ley One Big Beautiful Bill.",
+ "hashtags": [
+  "#remesas",
+  "#latinosenusa",
+  "#dinero",
+  "#finanzas"
+ ],
+ "tags": [
+  "impuesto remesas",
+  "remesas 2026",
+  "enviar dinero a México",
+  "1% remesas"
+ ],
+ "scenes": [
+  {
+   "narration": "Si mandas dinero a tu familia en tu país, esto te interesa.",
+   "search_query": "dineroescenaa",
+   "image_prompt": "a latino man sending money at a remittance store counter",
+   "emphasis": [
+    "dinero"
+   ],
+   "emoji": "💸"
+  },
+  {
+   "narration": "Desde el primero de enero de dos mil veintiséis, Estados Unidos cobra un impuesto de uno por ciento a las remesas.",
+   "search_query": "dineroescenab",
+   "image_prompt": "US dollar bills and a calendar showing January 2026",
+   "emphasis": [
+    "uno por ciento"
+   ],
+   "emoji": "🇺🇸"
+  },
+  {
+   "narration": "Pero solo si pagas el envío en efectivo, o con giro o cheque de caja.",
+   "search_query": "dineroescenac",
+   "image_prompt": "cash dollar bills on a counter next to a receipt",
+   "emphasis": [
+    "efectivo"
+   ],
+   "emoji": "💵"
+  },
+  {
+   "narration": "Si lo pagas desde tu cuenta de banco o con tarjeta de débito, no se cobra.",
+   "search_query": "dineroescenad",
+   "image_prompt": "a person paying on a phone app with a debit card on the table",
+   "emphasis": [
+    "no se cobra"
+   ],
+   "emoji": "💳"
+  },
+  {
+   "narration": "En un envío de quinientos dólares, son cinco dólares que te puedes ahorrar. Guárdalo y pásaselo a quien manda dinero cada mes.",
+   "search_query": "dineroescenae",
+   "image_prompt": "a five dollar bill and a piggy bank on a wooden table",
+   "emphasis": [
+    "cinco dólares"
+   ],
+   "emoji": "✅"
+  }
+ ]
+}

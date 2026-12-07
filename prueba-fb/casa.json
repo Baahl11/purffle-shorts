@@ -1,0 +1,92 @@
+{
+ "topic": "mamá hispana por mensaje",
+ "title": "Cuando tu mamá aprende a mandar mensajes 😂",
+ "hook_text": "MI MAMÁ EN EL CHAT",
+ "style": "chat",
+ "category": "comedy",
+ "cast": [
+  "Mamá",
+  "Yo"
+ ],
+ "description": "Toda mamá hispana tiene un nivel secreto en el chat. ¿La tuya también manda audios de 5 minutos? 😂",
+ "hashtags": [
+  "#mamahispana",
+  "#latinosenusa",
+  "#humor",
+  "#familia"
+ ],
+ "tags": [
+  "mamá hispana",
+  "humor latino",
+  "familia",
+  "chat de mamá"
+ ],
+ "scenes": [
+  {
+   "narration": "mijo ya comiste",
+   "speaker": "A",
+   "search_query": "a smartphone on a kitchen table in a coz",
+   "image_prompt": "a smartphone on a kitchen table in a cozy latino home, warm light"
+  },
+  {
+   "narration": "sí ma, ya comí",
+   "speaker": "B",
+   "search_query": "a latina mom in her 50s texting on her p",
+   "image_prompt": "a latina mom in her 50s texting on her phone in her kitchen, smiling"
+  },
+  {
+   "narration": "qué comiste",
+   "speaker": "A",
+   "search_query": "a pot of red pozole on a stove",
+   "image_prompt": "a pot of red pozole on a stove, mexican kitchen"
+  },
+  {
+   "narration": "un sándwich",
+   "speaker": "B",
+   "search_query": "a young latino man at work looking at hi",
+   "image_prompt": "a young latino man at work looking at his phone with a worried face"
+  },
+  {
+   "narration": "eso no es comida. ven el domingo, hice pozole",
+   "speaker": "A",
+   "search_query": "a stack of warm corn tortillas wrapped i",
+   "image_prompt": "a stack of warm corn tortillas wrapped in a cloth"
+  },
+  {
+   "narration": "no puedo ma, trabajo",
+   "speaker": "B",
+   "search_query": "a smartphone on a kitchen table in a coz",
+   "image_prompt": "a smartphone on a kitchen table in a cozy latino home, warm light"
+  },
+  {
+   "narration": "ok. le voy a decir a tu tía que ya no quieres a tu madre",
+   "speaker": "A",
+   "search_query": "a latina mom in her 50s texting on her p",
+   "image_prompt": "a latina mom in her 50s texting on her phone in her kitchen, smiling"
+  },
+  {
+   "narration": "ma no le digas nada",
+   "speaker": "B",
+   "search_query": "a pot of red pozole on a stove",
+   "image_prompt": "a pot of red pozole on a stove, mexican kitchen"
+  },
+  {
+   "narration": "ya le dije. y a tu abuela también",
+   "speaker": "A",
+   "search_query": "a young latino man at work looking at hi",
+   "image_prompt": "a young latino man at work looking at his phone with a worried face"
+  },
+  {
+   "narration": "ahí voy el domingo",
+   "speaker": "B",
+   "search_query": "a stack of warm corn tortillas wrapped i",
+   "image_prompt": "a stack of warm corn tortillas wrapped in a cloth"
+  },
+  {
+   "narration": "tráete tortillas",
+   "speaker": "A",
+   "search_query": "a smartphone on a kitchen table in a coz",
+   "image_prompt": "a smartphone on a kitchen table in a cozy latino home, warm light"
+  }
+ ]
+}
