@@ -13,7 +13,7 @@ proyecto HyperFrames, lo revisa y lo renderiza a MP4.
 
 Cada carpeta tiene `plantilla.html` (no se toca), `assets/fonts/` y `ejemplo.json` (el reel ya publicado, para copiar).
 
-En git solo están las plantillas, este LEEME y el script. Los audios (`hyperframesudio\`), los
+En git solo están las plantillas, este LEEME y el script. Los audios (`hyperframes\audio\`), los
 proyectos armados, los videos y las herramientas locales (`hyperframes\.tools\`: Node portátil,
 Whisper) viven solo en la PC; los ejemplos de abajo suponen la carpeta `hyperframes\` de la PC.
 
