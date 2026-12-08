@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Plantilla "dinero". No edites textos ni tiempos aquí: salen del JSON (ver plantillas/LEEME.md). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf") format("truetype"); font-weight: 400; }
+      :root { --bg: #141414; --ink: #f5f5f0; --green: #3ddc84; --yellow: #ffe45c; --red: #ff4d4d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Poppins", sans-serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .bebas { font-family: "Bebas Neue", sans-serif; font-weight: 400; line-height: 0.9; }
+      #grid { background-image: linear-gradient(rgba(245,245,240,0.045) 2px, transparent 2px), linear-gradient(90deg, rgba(245,245,240,0.045) 2px, transparent 2px);
+        background-size: 90px 90px; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 85%); }
+      #glow { position: absolute; left: 90px; top: 260px; width: 900px; height: 900px; border-radius: 50%; filter: blur(90px); opacity: 0.32; background: var(--green); }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+      .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+
+      .bill { position: absolute; width: 380px; height: 180px; border-radius: 16px; background: linear-gradient(135deg, #2fbf6f, #1e8f50);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 4px solid #8ff0b8; }
+      .bill::before { content: ""; position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border: 3px dashed rgba(255,255,255,0.45); border-radius: 10px; }
+      .bill i { position: absolute; left: 140px; top: 40px; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.18);
+        border: 4px solid rgba(255,255,255,0.6); font-style: normal; font-family: "Bebas Neue"; font-size: 80px; line-height: 100px; text-align: center; color: #fff; }
+
+      #cal { position: absolute; left: 320px; top: 360px; width: 440px; height: 500px; border-radius: 40px; background: var(--ink); overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,0.6); }
+      #cal-top { height: 130px; background: var(--red); color: #fff; text-align: center; font-family: "Bebas Neue"; font-size: 110px; line-height: 140px; }
+      #cal-d { text-align: center; font-family: "Bebas Neue"; font-size: 290px; line-height: 290px; color: #141414; }
+      #cal-y { text-align: center; font-family: "Bebas Neue"; font-size: 80px; line-height: 60px; color: #141414; opacity: 0.75; }
+
+      .label { font-weight: 700; font-size: 44px; letter-spacing: 0.12em; color: rgba(245,245,240,0.75); }
+      .tag { display: inline-block; padding: 18px 44px 8px; border-radius: 26px; font-family: "Bebas Neue"; font-size: 150px; line-height: 1; }
+      .chip { display: inline-block; padding: 10px 30px; margin: 0 10px; border-radius: 40px; font-weight: 700; font-size: 40px; border: 4px solid var(--red); color: var(--ink); }
+
+      #card { position: absolute; left: 190px; top: 340px; width: 700px; height: 430px; border-radius: 36px;
+        background: linear-gradient(135deg, #2b2b2b 0%, #1b1b1b 60%, #0f3b25 100%); border: 3px solid rgba(61,220,132,0.7);
+        box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 60px rgba(61,220,132,0.18); }
+      #chip { position: absolute; left: 60px; top: 130px; width: 120px; height: 90px; border-radius: 16px; background: linear-gradient(135deg, #ffe45c, #c9a92c); }
+      #card-num { position: absolute; left: 60px; top: 270px; font-family: "Bebas Neue"; font-size: 72px; letter-spacing: 0.12em; color: var(--ink); }
+      #card-type { position: absolute; right: 50px; top: 50px; font-family: "Bebas Neue"; font-size: 64px; color: var(--green); }
+      #card-bank { position: absolute; left: 60px; top: 46px; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; color: rgba(245,245,240,0.7); }
+      #check { position: absolute; left: 760px; top: 640px; width: 190px; height: 190px; border-radius: 50%; background: var(--green); color: #141414;
+        font-size: 120px; font-weight: 800; line-height: 190px; text-align: center; box-shadow: 0 20px 50px rgba(61,220,132,0.4); }
+
+      /* captions: fixed band y=1150-1450, one block at a time, max 3 words per line, 2 lines */
+      .cg { position: absolute; left: 40px; top: 1150px; width: 1000px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+      .cg-in { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 116px; line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; color: #ffffff;
+        -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.55); }
+      .cw { display: inline-block; padding: 0 4px; }
+
+      #sig { position: absolute; left: 0; top: 1560px; width: 1080px; text-align: center; }
+      #sig span { display: inline-block; font-weight: 700; font-size: 36px; color: #141414; background: var(--green); padding: 8px 28px; border-radius: 12px; }
+      #flash { background: var(--yellow); opacity: 0; mix-blend-mode: overlay; }
+      #grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.09;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{dur}}" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="{{dur}}" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="grid" class="full"></div>
+        <div id="glow"></div>
+
+        <!-- D0 hook -->
+        <div id="d0" class="scene">
+          <div id="b1" class="bill" data-layout-ignore style="left: -60px; top: 300px"><i>$</i></div>
+          <div id="b2" class="bill" data-layout-ignore style="left: 700px; top: 800px"><i>$</i></div>
+          <div id="b3" class="bill" data-layout-ignore style="left: 600px; top: 250px"><i>$</i></div>
+          <div id="d0-t" class="center bebas" style="top: 400px; font-size: 230px">{{{html.gancho}}}<br /><span id="d0-y" style="color: var(--yellow)">{{gancho.resaltado}}</span></div>
+        </div>
+
+        <!-- D1 calendar + number -->
+        <div id="d1" class="scene">
+          <div id="cal"><div id="cal-top">{{fecha.mes}}</div><div id="cal-d">{{fecha.dia}}</div><div id="cal-y">{{fecha.anio}}</div></div>
+          <div id="d1-lab" class="center label" style="top: 380px">{{cifra.etiqueta}}</div>
+          <div id="d1-num" class="center bebas" style="top: 470px; font-size: 470px; color: var(--yellow)">{{cifra.inicio}}</div>
+        </div>
+
+        <!-- D2 the expensive way -->
+        <div id="d2" class="scene">
+          <div id="c1" class="bill" data-layout-ignore style="left: 350px; top: 360px"><i>$</i></div>
+          <div id="c2" class="bill" data-layout-ignore style="left: 350px; top: 380px"><i>$</i></div>
+          <div id="c3" class="bill" data-layout-ignore style="left: 350px; top: 400px"><i>$</i></div>
+          <div class="center" style="top: 640px"><div id="d2-tag" class="tag" style="background: var(--red); color: #fff">{{malo.etiqueta}}</div></div>
+          <div class="center" style="top: 880px">{{{html.chips}}}</div>
+        </div>
+
+        <!-- D3 the free way: bank / card -->
+        <div id="d3" class="scene">
+          <div id="card"><div id="card-bank">{{bueno.banco}}</div><div id="card-type">{{bueno.tipo}}</div><div id="chip"></div><div id="card-num">{{bueno.numero}}</div></div>
+          <div id="check">✓</div>
+          <div class="center" style="top: 860px"><div id="d3-tag" class="tag" style="background: var(--green); color: #141414; font-size: 118px">{{bueno.etiqueta}}</div></div>
+        </div>
+
+        <!-- D4 example amount -> savings -->
+        <div id="d4" class="scene">
+          <div id="d4-l1" class="center label" style="top: 330px">{{ejemplo.arriba}}</div>
+          <div id="d4-a" class="center bebas" style="top: 390px; font-size: 300px">{{ejemplo.inicio}}</div>
+          <div id="d4-arrow" class="center bebas" style="top: 660px; font-size: 120px; color: var(--yellow)">{{ejemplo.flecha}}</div>
+          <div id="d4-b" class="center bebas" style="top: 770px; font-size: 300px; color: var(--green)">{{ejemplo.resultado}}</div>
+          <div id="d4-l2" class="center label" style="top: 1040px; color: var(--green)">{{ejemplo.abajo}}</div>
+        </div>
+
+        <!-- D5 call to action -->
+        <div id="d5" class="scene">
+          <div id="d5-a" class="center bebas" style="top: 420px; font-size: 260px; color: var(--yellow)">{{cierre.linea1}}</div>
+          <div id="d5-b" class="center bebas" style="top: 660px; font-size: 130px">{{cierre.linea2}}</div>
+          <div id="d5-c" class="center label" style="top: 820px">{{cierre.linea3}}</div>
+        </div>
+
+{{{html.subtitulos}}}
+
+        <div id="sig"><span>{{firma}}</span></div>
+        <div id="flash" class="full"></div>
+        <div id="grain"></div>
+      </div>
+      <audio id="voz" class="clip" src="assets/voz.m4a" data-start="0" data-duration="{{dur}}" data-volume="1" data-track-index="2"></audio>
+    </div>
+    <script>
+      const D = /*DATOS*/;
+      const WORDS = D.palabras, DUR = D.dur, T = D.t;
+      const tl = gsap.timeline({ paused: true });
+      const inS = (id, t) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t);
+      const outS = (id, t) => { tl.to(id, { opacity: 0, scale: 0.96, duration: 0.25, ease: "power2.in" }, t); };
+      const flash = (t) => { tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, t); };
+      const counter = (sel, from, to, t, dur, fmt) => {
+        const o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: Math.max(0.1, dur), ease: "power2.out", immediateRender: false,
+          onUpdate: () => { document.querySelector(sel).textContent = fmt(o.v); } }, t);
+      };
+      // scene k runs from T.esc[k].in to T.esc[k].out
+      const E = T.esc;
+
+      // ambient
+      tl.fromTo("#glow", { x: -120, y: 0, scale: 0.9 }, { x: 140, y: 260, scale: 1.15, duration: DUR, ease: "sine.inOut" }, 0);
+      tl.fromTo("#grid", { y: 0 }, { y: 90, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: "256px 512px", duration: DUR, ease: "steps(" + Math.round(DUR * 12) + ")" }, 0);
+      tl.fromTo("#sig", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 0.3);
+
+      // D0 hook: on screen at frame 0
+      const h = E[0].out + 0.25;
+      tl.fromTo("#d0", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#d0-t", { scale: 1.15 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0);
+      tl.fromTo("#b1", { x: -200, y: 0, rotation: -25 }, { x: 260, y: 140, rotation: 12, duration: h, ease: "power1.out" }, 0);
+      tl.fromTo("#b2", { x: 300, y: 0, rotation: 20 }, { x: -260, y: -120, rotation: -10, duration: h, ease: "power1.out" }, 0);
+      tl.fromTo("#b3", { x: 200, y: -200, rotation: 40 }, { x: -60, y: 80, rotation: 8, duration: h, ease: "power1.out" }, 0);
+      if (T.gancho_golpe != null) tl.to("#d0-y", { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, T.gancho_golpe);
+      outS("#d0", E[0].out);
+
+      // D1 calendar then the number
+      inS("#d1", E[1].in);
+      tl.fromTo("#cal", { y: 300, rotation: -8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, E[1].in);
+      tl.fromTo("#cal-d", { scale: 0.4 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, T.dia - 0.05);
+      tl.fromTo("#cal-y", { opacity: 0, y: 20 }, { opacity: 0.75, y: 0, duration: 0.3 }, T.anio - 0.05);
+      tl.to("#cal", { y: -900, rotation: 10, duration: 0.45, ease: "power3.in" }, T.cifra_entra - 0.5);
+      tl.fromTo("#d1-lab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, T.cifra_entra - 0.15);
+      tl.fromTo("#d1-num", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.cifra_entra);
+      const C = D.cifra;
+      counter("#d1-num", 0, C.valor, T.cifra_golpe - 0.2, 0.4, (v) => (v >= C.valor - 0.005 ? C.final : v.toFixed(C.decimales) + C.sufijo));
+      flash(T.cifra_golpe + 0.15);
+      tl.to("#d1-num", { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.cifra_golpe + 0.15);
+      outS("#d1", E[1].out);
+
+      // D2 the expensive way
+      inS("#d2", E[2].in);
+      ["#c3", "#c2", "#c1"].forEach((c, k) => tl.fromTo(c, { y: -400, rotation: -20 + k * 15, opacity: 0 }, { y: 0, rotation: -6 + k * 6, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, E[2].in + 0.05 + k * 0.08));
+      tl.fromTo("#d2-tag", { scale: 0, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2.5)" }, T.malo - 0.1);
+      flash(T.malo);
+      T.chips.forEach((t, k) => tl.fromTo("#d2-c" + (k + 1), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, t - 0.05));
+      outS("#d2", E[2].out);
+
+      // D3 the free way
+      inS("#d3", E[3].in);
+      tl.fromTo("#card", { x: 700, rotation: 25, opacity: 0 }, { x: 0, rotation: -4, opacity: 1, duration: 0.6, ease: "power3.out" }, E[3].in);
+      tl.to("#card", { rotation: 2, y: -16, duration: Math.max(0.5, E[3].out - E[3].in - 0.6), ease: "sine.inOut" }, E[3].in + 0.6);
+      tl.fromTo("#d3-tag", { scale: 0, rotation: 6 }, { scale: 1, rotation: 2, duration: 0.4, ease: "back.out(2.5)" }, T.bueno - 0.1);
+      tl.fromTo("#check", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(3)" }, T.check - 0.05);
+      outS("#d3", E[3].out);
+
+      // D4 example
+      inS("#d4", E[4].in);
+      const X = D.ejemplo;
+      tl.fromTo("#d4-l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, E[4].in);
+      tl.fromTo("#d4-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, E[4].in + 0.05);
+      counter("#d4-a", 0, X.monto, E[4].in + 0.25, T.monto + 0.45 - (E[4].in + 0.25), (v) => X.prefijo + Math.round(v) + X.sufijo);
+      tl.fromTo("#d4-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, T.flecha - 0.1);
+      tl.fromTo("#d4-b", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, T.resultado - 0.05);
+      flash(T.resultado + 0.05);
+      tl.fromTo("#d4-l2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, T.abajo - 0.1);
+      tl.to("#d4-b", { scale: 1.08, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.resultado + 0.9);
+      outS("#d4", E[4].out);
+
+      // D5 call to action + signature
+      inS("#d5", E[5].in);
+      tl.fromTo("#d5-a", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, T.cierre1 - 0.08);
+      flash(T.cierre1);
+      tl.fromTo("#d5-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T.cierre2 - 0.08);
+      tl.fromTo("#d5-c", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, T.cierre3 - 0.05);
+      tl.fromTo("#sig span", { scale: 1 }, { scale: 1.35, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T.firma);
+      tl.fromTo("#sig", { y: 0 }, { y: -220, duration: 0.5, ease: "power3.out", immediateRender: false }, T.firma);
+
+      // captions: hard cut between blocks (never two at once), spoken word in colour
+      D.grupos.forEach((g) => {
+        const el = "#" + g.id;
+        tl.set(el, { opacity: 1 }, g.on);
+        tl.set(el, { opacity: 0 }, g.off);
+        tl.fromTo(el + " .cg-in", { scale: 0.9 }, { scale: 1, duration: 0.08, ease: "back.out(2)", immediateRender: false }, g.on);
+        g.w.forEach((i) => {
+          tl.set("#cw" + i, { color: D.color_activa }, WORDS[i].s);
+          tl.set("#cw" + i, { color: "#FFFFFF" }, D.apaga[i]);
+        });
+      });
+
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

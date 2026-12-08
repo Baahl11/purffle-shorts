@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Plantilla "casa". No edites textos ni tiempos aquí: salen del JSON (ver plantillas/LEEME.md). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Fredoka";
+        src: url("assets/fonts/Fredoka.ttf") format("truetype");
+        font-weight: 300 700;
+      }
+      :root {
+        --bg: #fff4e6;
+        --ink: #2b2118;
+        --acc: #e8553d;
+        --acc2: #f4b63f;
+        --card: #fffaf3;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: "Poppins", sans-serif; color: var(--ink); }
+
+      /* ambient background */
+      #bg { position: absolute; inset: 0; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; }
+      #blob1 { width: 620px; height: 620px; left: -180px; top: -120px; background: #f9c98f; }
+      #blob2 { width: 560px; height: 560px; right: -200px; top: 1240px; background: #f6a38f; }
+      #blob3 { width: 420px; height: 420px; right: -120px; top: 80px; background: #ffe0a3; }
+
+      /* phone card */
+      #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #card { position: absolute; left: 70px; top: 228px; width: 940px; height: 1340px; border-radius: 60px; background: var(--card);
+        box-shadow: 0 40px 90px rgba(43, 33, 24, 0.18), 0 6px 16px rgba(43, 33, 24, 0.08); overflow: hidden; }
+      #hdr { position: absolute; left: 0; top: 0; width: 940px; height: 150px; background: var(--ink); display: flex; align-items: center; padding: 0 44px; gap: 26px; }
+      #avatar { width: 92px; height: 92px; border-radius: 50%; background: var(--acc2); display: flex; align-items: center; justify-content: center;
+        font-family: "Fredoka"; font-weight: 600; font-size: 54px; color: var(--ink); flex: none; }
+      #who { display: flex; flex-direction: column; gap: 2px; }
+      #name { font-family: "Fredoka"; font-weight: 600; font-size: 50px; color: #fff4e6; line-height: 1.05; }
+      #status { position: relative; height: 40px; width: 360px; }
+      #status span { position: absolute; left: 0; top: 0; font-size: 30px; line-height: 40px; }
+      #st-online { color: rgba(255, 244, 230, 0.7); }
+      #st-typing { color: var(--acc2); opacity: 0; font-style: italic; }
+      #hdr-icons { margin-left: auto; display: flex; gap: 30px; }
+      .hicon { width: 46px; height: 46px; border-radius: 14px; border: 4px solid rgba(255, 244, 230, 0.55); }
+
+      #wall { position: absolute; left: 0; top: 150px; width: 940px; height: 1190px; overflow: hidden;
+        background-color: var(--card);
+        background-image: radial-gradient(rgba(43, 33, 24, 0.07) 3px, transparent 3.5px);
+        background-size: 44px 44px; }
+
+      .msg { position: absolute; top: 0; white-space: nowrap; font-size: 44px; line-height: 58px; font-weight: 500;
+        padding: 20px 34px; border-radius: 40px; opacity: 0; }
+      .msg.a { left: 40px; background: #ffffff; color: var(--ink); border-bottom-left-radius: 10px;
+        box-shadow: 0 6px 16px rgba(43, 33, 24, 0.08); }
+      .msg.b { right: 40px; background: var(--acc); color: #fff; border-bottom-right-radius: 10px;
+        box-shadow: 0 8px 18px rgba(232, 85, 61, 0.28); }
+      .w { border-radius: 12px; padding: 0 4px; margin: 0 -4px; }
+      .e { font-size: 40px; line-height: 1; }
+      .t { font-size: 22px; line-height: 1; opacity: 0.55; margin-left: 14px; font-weight: 400; }
+      #typing { position: absolute; left: 40px; top: 0; width: 150px; height: 98px; border-radius: 40px; border-bottom-left-radius: 10px;
+        background: #fff; box-shadow: 0 6px 16px rgba(43, 33, 24, 0.08); opacity: 0; }
+      .dot { position: absolute; top: 40px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); opacity: 0.45; }
+      #d1 { left: 36px; } #d2 { left: 65px; } #d3 { left: 94px; }
+      #react { position: absolute; left: 60px; top: 0; height: 60px; padding: 0 18px; border-radius: 30px; background: #fff;
+        border: 3px solid var(--bg); box-shadow: 0 6px 14px rgba(43, 33, 24, 0.15); font-size: 36px; line-height: 54px; opacity: 0; }
+
+      /* hook sticker */
+      #hook { position: absolute; left: 0; top: 560px; width: 1080px; display: flex; justify-content: center; }
+      #hook-in { background: var(--acc); color: #fff; font-family: "Fredoka"; font-weight: 700; font-size: 96px; line-height: 1.02;
+        text-align: center; padding: 34px 54px 40px; border-radius: 48px; box-shadow: 0 24px 0 var(--ink); }
+      #hook-in small { display: block; font-size: 46px; font-weight: 600; color: #fff4e6; margin-top: 8px; }
+
+      /* signature */
+      #sig { position: absolute; left: 0; top: 1600px; width: 1080px; display: flex; justify-content: center; }
+      #sig-in { font-family: "Fredoka"; font-weight: 600; font-size: 44px; color: var(--ink); background: var(--acc2);
+        padding: 10px 34px 14px; border-radius: 40px; }
+
+      /* finale emoji rain */
+      .boom { position: absolute; top: 0; font-size: 130px; line-height: 1; opacity: 0; }
+      #grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: multiply;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{dur}}" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="{{dur}}" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="bg"><div id="blob1" class="blob"></div><div id="blob2" class="blob"></div><div id="blob3" class="blob"></div></div>
+        <div id="cam">
+          <div id="card">
+            <div id="hdr">
+              <div id="avatar">{{avatar}}</div>
+              <div id="who">
+                <div id="name">{{contacto}}</div>
+                <div id="status"><span id="st-online">{{estado}}</span><span id="st-typing">{{escribiendo}}</span></div>
+              </div>
+              <div id="hdr-icons"><div class="hicon"></div><div class="hicon" style="border-radius: 50%"></div></div>
+            </div>
+            <div id="wall">
+              <div id="typing"><div id="d1" class="dot"></div><div id="d2" class="dot"></div><div id="d3" class="dot"></div></div>
+{{{html.mensajes}}}
+              <div id="react">{{reaccion.texto}}</div>
+            </div>
+          </div>
+        </div>
+        <div id="hook"><div id="hook-in">{{{html.gancho}}}<small>{{gancho.sub}}</small></div></div>
+        <div id="sig"><div id="sig-in">{{firma}}</div></div>
+        <div id="boom1" class="boom" style="left: 90px">{{lluvia}}</div>
+        <div id="boom2" class="boom" style="left: 330px">{{lluvia}}</div>
+        <div id="boom3" class="boom" style="left: 560px">{{lluvia}}</div>
+        <div id="boom4" class="boom" style="left: 800px">{{lluvia}}</div>
+        <div id="grain"></div>
+      </div>
+      <audio id="voz" class="clip" src="assets/voz.m4a" data-start="0" data-duration="{{dur}}" data-volume="1" data-track-index="2"></audio>
+    </div>
+    <script>
+      const D = /*DATOS*/;
+      const WORDS = D.palabras, DUR = D.dur, T = D.t;
+      // message order: id, sender, first word, last word
+      const MSGS = D.msgs;
+      const tl = gsap.timeline({ paused: true });
+      const LINE = 58, PAD = 40, GAP = 22, GAP_SAME = 10, TYPE_H = 98, BASE = 1150, REACT_ROOM = 40;
+      const heightOf = (id) => PAD + LINE * Number(document.getElementById(id).dataset.lines);
+      MSGS.forEach((m) => { document.getElementById(m[0]).style.height = heightOf(m[0]) + "px"; });
+
+      // build events
+      const events = [];
+      MSGS.forEach((m, i) => {
+        const start = Math.max(0.05, WORDS[m[2]].s - 0.1);
+        const prev = MSGS[i - 1];
+        if (m[1] === "a" && prev) {
+          const prevEnd = WORDS[prev[3]].e + 0.05;
+          if (start - prevEnd >= 0.3) events.push({ t: prevEnd, type: "typeOn", msg: m });
+        }
+        events.push({ t: start, type: "add", msg: m });
+      });
+      events.push({ t: T.reaccion, type: "react" });
+      events.sort((a, b) => a.t - b.t);
+
+      // stack state: list of {id, h, sender}
+      const stack = [];
+      const posNow = {}; // id -> current y
+      let typingOn = false;
+      function layout(t, enteringId) {
+        let y = BASE;
+        const items = stack.slice();
+        if (typingOn) items.push({ id: "typing", h: TYPE_H, sender: "a" });
+        for (let k = items.length - 1; k >= 0; k--) {
+          const it = items[k];
+          y -= it.h;
+          const target = y;
+          const next = items[k + 1];
+          y -= next ? 0 : 0;
+          if (k > 0) y -= items[k - 1].sender === it.sender ? GAP_SAME : GAP;
+          if (it.id === enteringId) { posNow[it.id] = target; continue; }
+          const from = posNow[it.id];
+          if (from === undefined) { posNow[it.id] = target; tl.set("#" + it.id, { y: target }, t); continue; }
+          if (Math.abs(from - target) > 0.5) {
+            tl.fromTo("#" + it.id, { y: from }, { y: target, duration: 0.3, ease: "power3.out", immediateRender: false }, t);
+            posNow[it.id] = target;
+            // fully scrolled under the header: take it out of the frame
+            if (target + it.h < 0 && from + it.h >= 0 && it.id !== "typing") tl.set("#" + it.id, { opacity: 0 }, t + 0.3);
+          }
+        }
+      }
+
+      const status = (typing, t) => {
+        tl.to("#st-typing", { opacity: typing ? 1 : 0, duration: 0.12 }, t);
+        tl.to("#st-online", { opacity: typing ? 0 : 1, duration: 0.12 }, t);
+      };
+
+      events.forEach((ev) => {
+        if (ev.type === "typeOn") {
+          typingOn = true;
+          layout(ev.t, "typing");
+          tl.fromTo("#typing", { y: posNow.typing + 20, scale: 0.6, opacity: 0, transformOrigin: "0% 100%" },
+            { y: posNow.typing, scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, ev.t);
+          status(true, ev.t);
+          // bouncing dots for the window
+          const next = events.find((e) => e.t > ev.t && e.type === "add");
+          const win = next.t - ev.t;
+          ["#d1", "#d2", "#d3"].forEach((d, k) => {
+            const reps = Math.max(0, Math.floor((win - 0.1 - k * 0.1) / 0.3) - 1);
+            tl.fromTo(d, { yPercent: 0 }, { yPercent: -60, duration: 0.15, yoyo: true, repeat: reps * 2 + 1, ease: "sine.inOut", immediateRender: false }, ev.t + 0.05 + k * 0.1);
+          });
+        } else if (ev.type === "add") {
+          const [id, sender] = ev.msg;
+          if (typingOn) {
+            typingOn = false;
+            tl.to("#typing", { opacity: 0, scale: 0.8, duration: 0.08 }, ev.t);
+            status(false, ev.t + 0.05);
+          }
+          const h = heightOf(id) + (id === D.ultimo ? REACT_ROOM : 0);
+          stack.push({ id, h, sender });
+          layout(ev.t, id);
+          const y = posNow[id];
+          tl.fromTo("#" + id, { y: y + 40, scale: 0.7, opacity: 0, transformOrigin: sender === "a" ? "0% 100%" : "100% 100%" },
+            { y: y, scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.8)", immediateRender: false }, ev.t);
+        } else if (ev.type === "react") {
+          const y = posNow[D.ultimo] + heightOf(D.ultimo) - 20;
+          tl.fromTo("#react", { y: y, scale: 0, opacity: 0, transformOrigin: "50% 50%" },
+            { y: y, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, ev.t);
+        }
+      });
+
+      // karaoke highlight: the spoken word lights up inside its bubble
+      document.querySelectorAll(".w").forEach((el) => {
+        const i = Number(el.dataset.w);
+        const w = WORDS[i];
+        const isB = el.parentElement.classList.contains("b");
+        const next = WORDS[i + 1];
+        let off = w.e + 0.04;
+        if (next && next.s - w.e < 0.15) off = next.s;
+        tl.set(el, { backgroundColor: isB ? "#F4B63F" : "#F4B63F", color: "#2B2118" }, w.s);
+        tl.set(el, { backgroundColor: "rgba(244,182,63,0)", color: isB ? "#FFFFFF" : "#2B2118" }, off);
+      });
+
+      // hook sticker: strong at frame 0, gone by ~2.2s
+      tl.fromTo("#hook-in", { scale: 1.18, rotation: -6, y: 0 }, { scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2.2)" }, 0);
+      tl.to("#hook-in", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.9);
+      tl.to("#hook-in", { y: -900, rotation: 8, scale: 0.7, duration: 0.5, ease: "power3.in" }, T.gancho_sale);
+
+      // camera moments
+      tl.fromTo("#cam", { scale: 1, rotation: 0 }, { scale: 1.035, rotation: -0.6, duration: 0.35, ease: "power3.out", transformOrigin: "50% 60%", immediateRender: false }, T.zoom);
+      tl.to("#cam", { scale: 1, rotation: 0, duration: 0.5, ease: "power2.inOut" }, T.zoom_fin);
+      [0, 1, 2, 3, 4, 5].forEach((k) => tl.to("#cam", { x: k % 2 ? -14 : 14, duration: 0.04, ease: "none" }, T.temblor + k * 0.045));
+      tl.to("#cam", { x: 0, duration: 0.06 }, T.temblor + 0.28);
+      tl.fromTo("#cam", { scale: 1 }, { scale: 1.05, duration: 1.0, ease: "power2.out", transformOrigin: "50% 80%", immediateRender: false }, T.final);
+
+      // finale: 😂 rain + signature bounce
+      ["#boom1", "#boom2", "#boom3", "#boom4"].forEach((b, k) => {
+        tl.fromTo(b, { y: 1900, opacity: 1, rotation: -15 + k * 10, scale: 0.7 },
+          { y: 900 - k * 90, rotation: 10 - k * 6, scale: 1.1, duration: 0.85, ease: "power2.out", immediateRender: false }, T.reaccion + 0.06 + k * 0.06);
+      });
+      tl.fromTo("#sig-in", { scale: 1 }, { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, T.reaccion + 0.18);
+      tl.fromTo("#sig", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.3);
+
+      // ambient drift
+      tl.fromTo("#blob1", { x: 0, y: 0 }, { x: 140, y: 120, duration: DUR, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blob2", { x: 0, y: 0 }, { x: -160, y: -140, duration: DUR, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blob3", { x: 0, y: 0 }, { x: -120, y: 90, duration: DUR, ease: "sine.inOut" }, 0);
+      tl.fromTo("#grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: "256px 512px", duration: DUR, ease: "steps(" + Math.round(DUR * 12) + ")" }, 0);
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

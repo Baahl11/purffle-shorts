@@ -1,0 +1,170 @@
+{
+  "plantilla": "casa",
+  "audio": "../../audio/casa.m4a",
+  "contacto": "Mamá 💛",
+  "avatar": "M",
+  "estado": "en línea",
+  "escribiendo": "escribiendo…",
+  "gancho": {
+    "lineas": [
+      "MI MAMÁ",
+      "EN EL CHAT"
+    ],
+    "sub": "nivel: experta 😂",
+    "sale": 2.0
+  },
+  "firma": "@mi.casa.mi.caos",
+  "lluvia": "😂",
+  "reaccion": {
+    "texto": "😂 1",
+    "en": 22.72
+  },
+  "momentos": {
+    "zoom": 14.2,
+    "zoom_fin": 15.2,
+    "temblor": 19.0,
+    "final": 22.6
+  },
+  "mensajes": [
+    {
+      "de": "a",
+      "texto": "Mijo, ¿ya comiste?",
+      "hora": "8:41"
+    },
+    {
+      "de": "b",
+      "texto": "Sí ma, ya comí",
+      "emoji": "👍",
+      "hora": "8:41 ✓✓"
+    },
+    {
+      "de": "a",
+      "texto": "¿Qué comiste?",
+      "hora": "8:42"
+    },
+    {
+      "de": "b",
+      "texto": "Un sándwich",
+      "emoji": "🥪",
+      "hora": "8:42 ✓✓"
+    },
+    {
+      "de": "a",
+      "texto": "Eso no es comida.",
+      "emoji": "🙄",
+      "hora": "8:42"
+    },
+    {
+      "de": "a",
+      "texto": "Ven el domingo,\nhice pozole",
+      "emoji": "🍲",
+      "hora": "8:42"
+    },
+    {
+      "de": "b",
+      "texto": "No puedo ma, trabajo",
+      "emoji": "😩",
+      "hora": "8:43 ✓✓"
+    },
+    {
+      "de": "a",
+      "texto": "Ok.",
+      "hora": "8:43"
+    },
+    {
+      "de": "a",
+      "texto": "Le voy a decir a tu tía\nque ya no quieres\na tu madre",
+      "emoji": "💔",
+      "hora": "8:43"
+    },
+    {
+      "de": "b",
+      "texto": "Ma no le digas nada",
+      "emoji": "😰",
+      "hora": "8:43 ✓✓"
+    },
+    {
+      "de": "a",
+      "texto": "Ya le dije.",
+      "hora": "8:44"
+    },
+    {
+      "de": "a",
+      "texto": "Y a tu abuela también.",
+      "emoji": "📞",
+      "hora": "8:44"
+    },
+    {
+      "de": "b",
+      "texto": "Ahí voy el domingo",
+      "emoji": "🙃",
+      "hora": "8:44 ✓✓"
+    },
+    {
+      "de": "a",
+      "texto": "Tráete tortillas",
+      "emoji": "🌮",
+      "hora": "8:45"
+    }
+  ],
+  "palabras": [
+    {"t": "mijo", "s": 0.0, "e": 0.42},
+    {"t": "ya", "s": 0.54, "e": 0.62},
+    {"t": "comiste", "s": 0.62, "e": 1.08},
+    {"t": "sí", "s": 1.54, "e": 1.82},
+    {"t": "ma,", "s": 1.9, "e": 1.98},
+    {"t": "ya", "s": 2.3, "e": 2.46},
+    {"t": "comí", "s": 2.46, "e": 2.8},
+    {"t": "qué", "s": 3.24, "e": 3.32},
+    {"t": "comiste", "s": 3.32, "e": 3.8},
+    {"t": "un", "s": 4.34, "e": 4.54},
+    {"t": "sándwich", "s": 4.54, "e": 4.98},
+    {"t": "eso", "s": 5.56, "e": 5.78},
+    {"t": "no", "s": 5.78, "e": 6.02},
+    {"t": "es", "s": 6.02, "e": 6.2},
+    {"t": "comida.", "s": 6.2, "e": 6.5},
+    {"t": "ven", "s": 7.5, "e": 7.62},
+    {"t": "el", "s": 7.62, "e": 7.78},
+    {"t": "domingo,", "s": 7.78, "e": 8.18},
+    {"t": "hice", "s": 8.18, "e": 8.564},
+    {"t": "pozole", "s": 8.564, "e": 9.14},
+    {"t": "no", "s": 9.54, "e": 9.76},
+    {"t": "puedo", "s": 9.76, "e": 9.98},
+    {"t": "ma,", "s": 10.12, "e": 10.2},
+    {"t": "trabajo", "s": 10.5, "e": 10.86},
+    {"t": "ok.", "s": 11.42, "e": 11.72},
+    {"t": "le", "s": 12.6, "e": 12.84},
+    {"t": "voy", "s": 12.84, "e": 12.96},
+    {"t": "a", "s": 12.96, "e": 13.1},
+    {"t": "decir", "s": 13.1, "e": 13.34},
+    {"t": "a", "s": 13.34, "e": 13.48},
+    {"t": "tu", "s": 13.48, "e": 13.6},
+    {"t": "tía", "s": 13.6, "e": 13.82},
+    {"t": "que", "s": 13.82, "e": 14.0},
+    {"t": "ya", "s": 14.0, "e": 14.16},
+    {"t": "no", "s": 14.16, "e": 14.28},
+    {"t": "quieres", "s": 14.28, "e": 14.52},
+    {"t": "a", "s": 14.52, "e": 14.72},
+    {"t": "tu", "s": 14.72, "e": 14.78},
+    {"t": "madre", "s": 14.78, "e": 15.04},
+    {"t": "ma", "s": 15.56, "e": 15.78},
+    {"t": "no", "s": 15.78, "e": 15.88},
+    {"t": "le", "s": 15.88, "e": 16.0},
+    {"t": "digas", "s": 16.0, "e": 16.28},
+    {"t": "nada", "s": 16.28, "e": 16.52},
+    {"t": "ya", "s": 17.06, "e": 17.3},
+    {"t": "le", "s": 17.3, "e": 17.44},
+    {"t": "dije.", "s": 17.44, "e": 17.74},
+    {"t": "y", "s": 18.64, "e": 18.82},
+    {"t": "a", "s": 18.82, "e": 18.9},
+    {"t": "tu", "s": 18.9, "e": 19.0},
+    {"t": "abuela", "s": 19.0, "e": 19.26},
+    {"t": "también", "s": 19.26, "e": 19.66},
+    {"t": "ahí", "s": 20.2, "e": 20.44},
+    {"t": "voy", "s": 20.44, "e": 20.64},
+    {"t": "el", "s": 20.64, "e": 20.82},
+    {"t": "domingo", "s": 20.82, "e": 21.2},
+    {"t": "tráete", "s": 21.68, "e": 22.2},
+    {"t": "tortillas", "s": 22.2, "e": 22.7}
+  ]
+}

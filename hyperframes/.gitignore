@@ -1,0 +1,6 @@
+# proyectos armados por hacer-reel y renders
+plantillas/_trabajo/
+*.mp4
+node_modules/
+.tools/
+.hyperframes/

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Plantilla "fe". No edites textos ni tiempos aquí: salen del JSON (ver plantillas/LEEME.md). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf") format("truetype"); font-weight: 400 700; font-style: normal; }
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora-Italic.ttf") format("truetype"); font-weight: 400 700; font-style: italic; }
+      @font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+      :root { --bg: #1f2a44; --ink: #fbf6ec; --gold: #d9a441; --gold2: #f3d58a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Lora", serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #sky { background: radial-gradient(ellipse 80% 45% at 50% 8%, rgba(217, 164, 65, 0.42), rgba(217, 164, 65, 0) 70%),
+          radial-gradient(ellipse 120% 60% at 50% 110%, rgba(10, 16, 32, 0.9), rgba(10, 16, 32, 0) 70%),
+          linear-gradient(180deg, #24314f 0%, #1f2a44 45%, #172036 100%); }
+      #rays { position: absolute; left: -760px; top: -1300px; width: 2600px; height: 2600px; border-radius: 50%; opacity: 0.16; mix-blend-mode: screen;
+        background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(243, 213, 138, 0.9) 0deg 3deg, rgba(243, 213, 138, 0) 3deg 14deg);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%); }
+      #halo { position: absolute; left: 140px; top: 220px; width: 800px; height: 800px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, rgba(243, 213, 138, 0.55) 0%, rgba(217, 164, 65, 0.18) 35%, rgba(217, 164, 65, 0) 70%); }
+      .pt { position: absolute; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 12px 3px rgba(243, 213, 138, 0.55); }
+      #leak { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; opacity: 0; mix-blend-mode: screen; pointer-events: none;
+        background: radial-gradient(ellipse 50% 40% at 20% 40%, rgba(255, 236, 190, 0.85), transparent 60%),
+          radial-gradient(ellipse 60% 50% at 80% 30%, rgba(217, 164, 65, 0.7), transparent 70%); filter: blur(40px); }
+
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+      .eyebrow { position: absolute; left: 0; width: 1080px; text-align: center; font-style: italic; font-size: 58px; color: var(--gold2); letter-spacing: 0.02em; }
+      .h1 { position: absolute; left: 60px; width: 960px; text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; color: var(--ink); line-height: 1.04; }
+      .goldtxt { background: linear-gradient(180deg, #fff1c4 0%, #f3d58a 35%, #d9a441 75%, #b07f2a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .numeral { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font-family: "Playfair Display", serif; font-style: normal; font-weight: 700; font-size: 340px; line-height: 1; }
+      .numeral span { display: inline-block; padding: 0 30px; }
+      .rule { position: absolute; left: 390px; width: 300px; height: 3px; background: linear-gradient(90deg, rgba(217,164,65,0), #d9a441, rgba(217,164,65,0)); }
+      .diamond { position: absolute; left: 528px; width: 24px; height: 24px; transform: rotate(45deg); border: 3px solid var(--gold); }
+
+      /* verse card: ends at y=1120, above the caption band (1150-1450) */
+      #card { position: absolute; left: 90px; top: 360px; width: 900px; height: 760px; border-radius: 28px; opacity: 0;
+        background: linear-gradient(180deg, rgba(251, 246, 236, 0.10), rgba(251, 246, 236, 0.04));
+        border: 2px solid rgba(217, 164, 65, 0.85); box-shadow: 0 0 0 10px rgba(217, 164, 65, 0.10), 0 40px 120px rgba(0, 0, 0, 0.45), inset 0 0 120px rgba(243, 213, 138, 0.10); }
+      #card-q { position: absolute; left: 0; top: 40px; width: 900px; text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-size: 190px; line-height: 1; color: var(--gold); opacity: 0.55; }
+      #card-text { position: absolute; left: 30px; top: 230px; width: 840px; text-align: center; font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 66px; line-height: 1.3; }
+      .vw { color: rgba(251, 246, 236, 0.38); }
+      #card-ref { position: absolute; left: 0; top: 590px; width: 900px; text-align: center; font-size: 40px; letter-spacing: 0.14em; color: var(--gold2); }
+      #card-ref small { display: block; font-size: 28px; letter-spacing: 0.3em; color: rgba(251, 246, 236, 0.6); margin-top: 10px; }
+
+      /* captions: fixed band y=1150-1450, one block at a time, max 3 words per line, 2 lines */
+      .cg { position: absolute; left: 40px; top: 1150px; width: 1000px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+      .cg-in { font-family: "Lora", serif; font-weight: 700; font-size: 82px; line-height: 1.14; color: #fbf6ec;
+        -webkit-text-stroke: 9px rgba(10, 16, 32, 0.92); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(5, 9, 20, 0.75); }
+      .cw { display: inline-block; }
+
+      #sig { position: absolute; left: 0; top: 1560px; width: 1080px; text-align: center; font-size: 36px; letter-spacing: 0.08em; color: rgba(243, 213, 138, 0.85); }
+      #sig b { font-weight: 400; color: var(--gold); padding: 0 18px; }
+      #vig { background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(5, 9, 20, 0.55) 100%); pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{dur}}" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="{{dur}}" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="sky" class="full"></div>
+        <div id="rays"></div>
+        <div id="halo"></div>
+        <div id="pts" class="full"></div>
+
+        <div id="s0" class="scene">
+          <div id="s0-eb" class="eyebrow" style="top: 470px">{{gancho.arriba}}</div>
+          <div id="s0-h" class="h1" style="top: 590px; font-size: {{gancho.tam}}px"><span id="s0-a">{{gancho.linea1}}</span><br /><span id="s0-b" class="goldtxt">{{gancho.linea2_oro}}</span></div>
+          <div class="diamond" id="s0-d" style="top: 960px"></div>
+        </div>
+
+{{{html.puntos}}}
+
+        <div id="card">
+          <div id="card-q">“</div>
+          <div id="card-text">{{{html.verso}}}</div>
+          <div id="card-ref">{{versiculo.ref}}<small>{{versiculo.version}}</small></div>
+        </div>
+
+        <div id="s5" class="scene">
+          <div id="s5-eb" class="eyebrow" style="top: 520px">{{cierre.arriba}}</div>
+          <div id="s5-amen" class="h1 goldtxt" style="top: 610px; font-size: 230px; font-style: normal">{{cierre.grande}}</div>
+          <div class="rule" id="s5-r" style="top: 900px"></div>
+          <div id="s5-share" class="eyebrow" style="top: 940px; font-size: 46px; color: var(--ink)">{{cierre.abajo}}</div>
+        </div>
+
+{{{html.subtitulos}}}
+
+        <div id="sig"><b>✦</b>{{firma}}<b>✦</b></div>
+        <div id="leak"></div>
+        <div id="vig" class="full"></div>
+      </div>
+      <audio id="voz" class="clip" src="assets/voz.m4a" data-start="0" data-duration="{{dur}}" data-volume="1" data-track-index="2"></audio>
+    </div>
+    <script>
+      const D = /*DATOS*/;
+      const WORDS = D.palabras, DUR = D.dur, T = D.t;
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- particles (seeded, deterministic) ----
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const pts = document.getElementById("pts");
+      for (let i = 0; i < 46; i++) {
+        const d = document.createElement("div");
+        d.className = "pt"; d.id = "pt" + i;
+        const sz = 3 + rnd() * 8;
+        d.style.width = sz + "px"; d.style.height = sz + "px";
+        d.style.left = (rnd() * 1080) + "px"; d.style.top = (300 + rnd() * 1700) + "px";
+        pts.appendChild(d);
+        const rise = 500 + rnd() * 900, drift = (rnd() - 0.5) * 220, o = 0.25 + rnd() * 0.6;
+        tl.fromTo(d, { y: 0, x: 0, opacity: 0 }, { y: -rise, x: drift, duration: DUR, ease: "none" }, 0);
+        const per = 1.6 + rnd() * 2.4, reps = Math.floor(DUR / per);
+        tl.fromTo(d, { opacity: o * 0.3 }, { opacity: o, duration: per / 2, yoyo: true, repeat: reps * 2 - 1, ease: "sine.inOut", immediateRender: false }, rnd() * 0.8);
+      }
+
+      // ---- ambient light ----
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 24, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#rays", { opacity: 0.1 }, { opacity: 0.22, duration: 3, yoyo: true, repeat: Math.max(1, Math.floor(DUR / 3) - 2), ease: "sine.inOut" }, 0);
+      const leak = (t) => {
+        tl.fromTo("#leak", { opacity: 0, xPercent: -12 }, { opacity: 0.75, xPercent: 0, duration: 0.45, ease: "sine.out", immediateRender: false }, t);
+        tl.to("#leak", { opacity: 0, xPercent: 12, duration: 0.9, ease: "sine.in" }, t + 0.45);
+      };
+      const halo = (t) => {
+        tl.fromTo("#halo", { scale: 0.4, opacity: 0 }, { scale: 1.1, opacity: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, t);
+        tl.to("#halo", { opacity: 0.45, scale: 1, duration: 1.2, ease: "sine.inOut" }, t + 0.6);
+      };
+      const sceneOut = (id, t) => tl.to(id, { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.45, ease: "power2.in" }, t);
+
+      // ---- hook: visible on frame 0 ----
+      tl.fromTo("#s0", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#s0-h", { scale: 1.12 }, { scale: 1, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo("#s0-eb", { opacity: 0.6, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#s0-b", { opacity: 0.85 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo("#s0-d", { scale: 0, rotation: 45 }, { scale: 1, rotation: 225, duration: 0.8, ease: "back.out(2)" }, 0.4);
+      tl.fromTo("#halo", { scale: 0.7, opacity: 0.7 }, { scale: 1, opacity: 0.45, duration: 1.2, ease: "sine.out" }, 0);
+      if (T.golpe != null) tl.to("#s0-b", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, T.golpe - 0.05);
+      sceneOut("#s0", T.puntos[0].t - 0.5);
+
+      // ---- numbered points ----
+      T.puntos.forEach((p, k) => {
+        const id = "#p" + k, t = p.t;
+        leak(t - 0.35);
+        halo(t - 0.05);
+        tl.fromTo(id, { opacity: 0, y: 0, filter: "blur(0px)" }, { opacity: 1, duration: 0.2, immediateRender: false }, t - 0.1);
+        tl.fromTo(id + "-n", { scale: 1.6, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, t - 0.1);
+        tl.fromTo(id + "-r", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, t + 0.25);
+        tl.fromTo(id + "-t", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t + 0.45);
+        tl.fromTo(id + "-n", { y: 0 }, { y: -18, duration: Math.max(0.5, p.out - t - 0.8), ease: "sine.inOut", immediateRender: false }, t + 0.8);
+        if (k < T.puntos.length - 1) sceneOut(id, p.out);
+        else tl.to(id, { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, p.out);
+      });
+
+      // ---- verse card ----
+      tl.fromTo("#card", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, T.verso.t - 0.35);
+      halo(T.verso.t - 0.3);
+      T.verso.palabras.forEach((w, k) => {
+        tl.fromTo("#v" + k, { color: "rgba(251,246,236,0.38)", textShadow: "0 0 0 rgba(243,213,138,0)" },
+          { color: "#F3D58A", textShadow: "0 0 26px rgba(243,213,138,0.55)", duration: 0.25, ease: "power1.out", immediateRender: false }, w.s);
+        tl.to("#v" + k, { color: "#FBF6EC", textShadow: "0 0 0 rgba(243,213,138,0)", duration: 0.5 }, Math.max(w.e, w.s + 0.3) + 0.15);
+      });
+      tl.fromTo("#card-ref", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, T.verso.ref - 0.05);
+      tl.to("#card", { scale: 1.03, duration: Math.max(0.5, T.verso.out - T.verso.fin - 0.3), ease: "sine.inOut" }, T.verso.fin + 0.2);
+      tl.to("#card", { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, T.verso.out);
+
+      // ---- closing ----
+      tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, T.cierre.t - 0.15);
+      tl.fromTo("#s5-eb", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, T.cierre.t - 0.15);
+      leak(T.cierre.grande - 0.4);
+      halo(T.cierre.grande - 0.1);
+      tl.fromTo("#s5-amen", { scale: 1.5, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, T.cierre.grande - 0.08);
+      tl.fromTo("#s5-r", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, T.cierre.grande + 0.4);
+      tl.fromTo("#s5-share", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, T.cierre.grande_fin + 0.2);
+      tl.to("#s5-amen", { scale: 1.05, duration: Math.max(0.5, DUR - T.cierre.grande_fin - 0.4), ease: "sine.inOut" }, T.cierre.grande_fin + 0.3);
+      tl.fromTo("#sig", { scale: 1, opacity: 0.85 }, { scale: 1.18, opacity: 1, duration: 0.8, ease: "power3.out", immediateRender: false }, T.firma);
+      tl.fromTo("#sig", { y: 0 }, { y: -120, duration: 0.8, ease: "power3.out", immediateRender: false }, T.firma);
+
+      // ---- captions: hard cut between blocks (never two at once), spoken word in gold ----
+      D.grupos.forEach((g) => {
+        const el = "#" + g.id;
+        tl.set(el, { opacity: 1 }, g.on);
+        tl.set(el, { opacity: 0 }, g.off);
+        tl.fromTo(el + " .cg-in", { y: 14 }, { y: 0, duration: 0.08, ease: "power2.out", immediateRender: false }, g.on);
+        g.w.forEach((i) => {
+          tl.set("#cw" + i, { color: "#F3D58A" }, WORDS[i].s);
+          tl.set("#cw" + i, { color: "#FBF6EC" }, D.apaga[i]);
+        });
+      });
+
+      tl.fromTo("#sig", { opacity: 0 }, { opacity: 0.85, duration: 0.6 }, 0.4);
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
